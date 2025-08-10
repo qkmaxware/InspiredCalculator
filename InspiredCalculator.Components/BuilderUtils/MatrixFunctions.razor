@@ -1,0 +1,11 @@
+@inherits FunctionListing
+
+<div class="w3-bar-block">
+    <button class="w3-button w3-bar-item" @onclick=@(() => { addTranspose(); })><span class="symbol">transpose</span> Transposition of a matrix</button>
+</div>
+
+@code {
+    private void addTranspose() {
+        AddFunction(nameof(Qkmaxware.Cas.Matrix.Transpose), transformer: (arg) => Qkmaxware.Cas.Matrix.Transpose(arg));
+    }
+}

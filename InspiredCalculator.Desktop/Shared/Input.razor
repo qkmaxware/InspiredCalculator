@@ -1,0 +1,150 @@
+@using InspiredCalculator.Components
+
+@code {
+    [CascadingParameter] public Pages.Index? Page {get; set;}
+
+    private ExpressionBuilder? builder => Page?.GetDocumentCollection()?.GetBuilder();
+
+    private static System.Collections.Concurrent.ConcurrentDictionary<Input, byte> inputs = new System.Collections.Concurrent.ConcurrentDictionary<Input, byte>();
+    protected override void OnInitialized() {
+        inputs.TryAdd(this, 0);
+    }
+    public void Dispose() {
+        inputs.TryRemove(this, out byte _);
+    }
+
+    [JSInvokableAttribute("Input.KeyboardIntercept")]
+    public static async Task InputKeyboardIntercept(bool ctrlKey, bool shiftKey, string code, string character) {
+        if (inputs.Count == 0) {
+            throw new Exception("No input handlers found");
+        }
+        foreach (var input in inputs) {
+            await input.Key.keyboardIntercept(ctrlKey, shiftKey, code, character);
+        }
+    }
+
+    private async Task keyboardIntercept(bool ctrlKey, bool shiftKey, string code, string character) {
+        await InvokeAsync(async () => {
+            var builder = Page?.GetDocumentCollection()?.GetBuilder();
+            if (builder is null) {
+                throw new Exception("No builder found");
+            }
+
+            switch (code) {
+                // https://stackoverflow.com/questions/69745723/blazor-key-press-event-and-keycodes
+                case "Escape" : break;
+                //case "Tab"   : clickSwitch(); break;
+                case "Backspace": 
+                case "Delete": clickDelete(); break;
+                case "NumpadEnter":
+                case "Enter": await clickEnter(); break;
+                case "Space": clickSpace(); break;
+                case "Equal" when !shiftKey: builder?.AddAssignment(); break;
+
+                case "ArrowLeft": navigateLeft(); break;
+                case "ArrowRight": navigateRight(); break;
+                case "ArrowUp": navigateUp(); break;
+                case "ArrowDown": navigateDown(); break;
+
+                case "NumpadAdd":
+                case "Equal" when shiftKey: clickPlus(); break;
+                case "NumpadSubtract":
+                case "Minus": clickMinus(); break;
+                case "NumpadMultiply":
+                case "Digit8" when shiftKey: clickTimes(); break;
+                case "NumpadDivide":
+                case "Slash": clickDivide(); break;
+                case "Digit6" when shiftKey: clickPow(); break;
+                case "Digit9" when shiftKey:
+                case "Digit0" when shiftKey: clickParen(); break;
+
+                default:
+                    builder?.AddString(character);
+                    break;
+            }
+        });
+    }
+
+    private async Task clickEnter() {
+        if (Page is null) {
+            return;
+        }
+        await this.Page.SubmitExpression();
+    }
+
+    private void clickDelete() {
+        builder?.Backspace();
+    }
+
+    private void clickSpace () {
+        builder?.AddCharacter(' ');
+    }
+
+    private void clickPlus() {
+        builder?.AddAddition();
+    }
+    private void clickMinus() {
+        builder?.AddSubtraction();
+    }
+    private void clickTimes() {
+        builder?.AddMultiplication();
+    }
+    private void clickDivide() {
+        builder?.AddDivision();
+    }
+    private void clickPow() {
+        builder?.AddPower();
+    }
+    private void clickParen() {
+        builder?.AddParenthesis();
+    }
+
+    private void navigateUp() {
+        var node = builder?.Selected;
+        var sibling = node?.GetAboveNode();
+        if (sibling is not null)
+            builder?.Select(sibling);
+    }
+    private void navigateDown() {
+        var node = builder?.Selected;
+        var sibling = node?.GetBelowNode();
+        if (sibling is not null)
+            builder?.Select(sibling);
+    }
+    private void navigateLeft() {
+        var node = builder?.Selected;
+        var sibling = node?.GetLeftNode();
+        if (sibling is not null)
+            builder?.Select(sibling);
+    }
+    private void navigateRight() {
+        var node = builder?.Selected;
+        var sibling = node?.GetRightNode();
+        if (sibling is not null)
+            builder?.Select(sibling);
+    }
+    private void navigateUpLeft() {
+        var node = builder?.Selected;
+        var sibling = node?.GetAboveNode()?.GetLeftNode();
+        if (sibling is not null)
+            builder?.Select(sibling);
+    }
+    private void navigateUpRight() {
+        var node = builder?.Selected;
+        var sibling = node?.GetBelowNode()?.GetRightNode();
+        if (sibling is not null)
+            builder?.Select(sibling);
+    }
+    private void navigateDownLeft() {
+        var node = builder?.Selected;
+        var sibling = node?.GetBelowNode()?.GetLeftNode();
+        if (sibling is not null)
+            builder?.Select(sibling);
+    }
+    private void navigateDownRight() {
+        var node = builder?.Selected;
+        var sibling = node?.GetBelowNode()?.GetRightNode();
+        if (sibling is not null)
+            builder?.Select(sibling);
+    }
+}

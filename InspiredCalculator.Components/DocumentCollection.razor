@@ -1,0 +1,102 @@
+<div id="Documents">
+    <div class="panel">
+        <header class="fixed">
+            @foreach (var doc in this.documents.Select((d, i) => new { Document = d, Index = i})) {
+                <button class="w3-button tab @(doc.Index == active ? "active" : string.Empty)" @onclick=@(() => Select(doc.Index))>
+                    @doc.Document.Title
+                </button>
+            }
+        </header>
+        <header>
+            @foreach (var doc in this.documents.Select((d, i) => new { Document = d, Index = i})) {
+                <button class="w3-button tab">
+                    @doc.Document.Title
+                </button>
+            }
+        </header>
+        <div class="filename">
+            @GetActiveDocument()?.Title
+        </div>
+        <div class="content w3-padding">
+            <DocumentEditor @ref=editor Document=@(GetActiveDocument())></DocumentEditor>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<Document> documents = new List<Document>();
+
+    int active = -1;
+
+    public ExpressionBuilder? GetBuilder() => editor?.GetBuilder();
+
+    public void CloseCurrentDocument() {
+        var index = active;
+        if (index >= 0 && index < documents.Count) {
+            this.documents.RemoveAt(index);
+            StateHasChanged();
+        }
+    }
+
+    public void NextDoc() {
+        var index = active;
+        var tabs = documents.Count;
+        if (tabs == 0)
+            return;
+
+        var next = index + 1;
+        if (next >= tabs) {
+            next = 0;
+        }
+        Select(next);
+    }
+
+    public void PrevDoc() {
+        var index = active;
+        var tabs = documents.Count;
+        if (tabs == 0)
+            return;
+
+        var next = index - 1;
+        if (next < 0) {
+            next = tabs - 1;
+        }
+        Select(next);
+    }
+
+    private DocumentEditor? editor;
+
+    public Document? GetActiveDocument() {
+        var index = active;
+        if (index >= 0 && index < documents.Count) {
+            return documents[index];
+        } else {
+            return null;
+        }
+    }
+
+    public void AddDocument(Document doc) {
+        documents.Add(doc);
+        this.StateHasChanged();
+    }
+
+    public Document MakeDocument(string? name = null, bool autoselect = false) {
+        Document d = new Document();
+        d.Title = name ?? $"New Document ({documents.Count})";
+        AddDocument(d);
+        Select(this.documents.Count - 1);
+        return d;
+    }
+
+    public void Select(int index) {
+        this.active = Math.Clamp(index, -1, this.documents.Count - 1);
+        this.StateHasChanged();
+    }
+
+    public async Task RepaintAsync() {
+        await InvokeAsync(StateHasChanged);
+    }
+    public void Repaint() {
+        StateHasChanged();
+    }
+}

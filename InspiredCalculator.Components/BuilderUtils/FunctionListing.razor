@@ -1,0 +1,11 @@
+@code {
+
+    [Parameter] public ExpressionBuilder? Builder {get; set;}
+    [Parameter] public Action? OnAfterClick {get; set;}
+
+    protected void AddFunction(string name, Func<Qkmaxware.Cas.IExpression, Qkmaxware.Cas.IExpression> transformer) {
+        var mode = new FunctionInputMode(name, transformer);
+        Builder?.AddFunction(mode);
+        OnAfterClick?.Invoke();
+    }
+}

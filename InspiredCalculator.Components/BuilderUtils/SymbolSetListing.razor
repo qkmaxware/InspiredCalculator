@@ -1,0 +1,33 @@
+@inherits FunctionListing
+
+<Accordion Title="Basic Latin Symbols">
+    <div class="w3-bar-block">
+    @foreach (char start in SymbolSets.Latin) {
+        char letter = start;
+        <div class="w3-half" style="padding-right: 8px; padding-bottom: 8px;">
+            <button class="w3-button w3-bar-item" @onclick=@(() => { clickLetter(letter); })>
+                @letter
+            </button>
+        </div>
+    }
+    </div>
+</Accordion>
+<Accordion Title="Greek Symbols">
+    <div class="w3-bar-block">
+    @foreach (char start in SymbolSets.Greek) {
+        char letter = start;
+        <div class="w3-half" style="padding-right: 8px; padding-bottom: 8px;">
+            <button class="w3-button w3-bar-item" @onclick=@(() => { clickLetter(letter); })>
+                @letter
+            </button>
+        </div>
+    }
+    </div>
+</Accordion>
+
+@code {
+    private void clickLetter(char c) {
+        Builder?.AddCharacter(c);
+        OnAfterClick?.Invoke();
+    }
+}

@@ -1,0 +1,102 @@
+@inherits FunctionListing
+
+<div class="w3-bar-block">
+    <button class="w3-button w3-bar-item" @onclick=@(async () => { showMatrixNxMCreator(); OnAfterClick?.Invoke(); })><img src="icons/matrix.2x2.svg" class="icon large"> Create an empty NxM matrix</button>
+    <button class="w3-button w3-bar-item" @onclick=@(async () => { showIdentMatrixNxNCreator(); OnAfterClick?.Invoke(); })><img src="icons/matrix.identity.svg" class="icon large"> Create a NxN identity matrix</button>
+    <button class="w3-button w3-bar-item" @onclick=@(async () => { showCsvToMatrixMaker(); OnAfterClick?.Invoke(); })><img src="icons/csv.svg" class="icon large"> Load CSV file as a matrix</button>
+</div>
+
+<Modal @ref=MatrixMaker Title="Create Matrix">
+    <div class="w3-padding">
+        <label>Rows:</label>
+        <input type="number" @bind=createMatrixRows class="w3-input"/>
+        <label>Columns:</label>
+        <input type="number" @bind=createMatrixColumns class="w3-input"/>
+        <div class="w3-padding w3-center">
+            <button class="w3-button wide" @onclick=createMatrixNxM>Create</button>
+        </div>
+    </div>
+</Modal>
+
+<Modal @ref=MatrixIdentityMaker Title="Create Identity Matrix">
+    <div class="w3-padding left-align">
+        <label>Rows & Columns:</label>
+        <input type="number" @bind=createMatrixRows class="w3-input"/>
+        <div class="w3-padding w3-center">
+            <button class="w3-button wide" @onclick=createIdentMatrixNxN>Create</button>
+        </div>
+    </div>
+</Modal>
+
+<Modal @ref=MatrixFromCsvMaker Title="CSV To Matrix">
+    <div class="w3-padding left-align">
+        <label>Options:</label><br>
+        <p class="w3-container">
+            <label>My data has headers</label> <input type="checkbox" class="w3-check" @bind=csv2MatrixHasHeaders>
+        </p>
+        <label>CSV File:</label><br>
+        <p class="w3-container">
+            <label class="w3-button w3-bar-item">
+                <img src="icons/csv.svg" class="icon large"> Select File
+                <InputFile style="display:none;" OnChange=@(async (e) => { await loadCsvForMatrix(e); }) accept=".csv" />
+            </label>
+            @if (fileToConvertToMatrix is not null) {
+                <text>Valid CSV; </text><span>size: @(fileToConvertToMatrix.Rows - (csv2MatrixHasHeaders ? 1 : 0))x@(fileToConvertToMatrix.Columns)</span>
+            } else {
+                <span class="error">Please load a valid CSV file.</span>
+            }
+        </p>
+        <div class="w3-padding w3-center">
+            <button class="w3-button wide" @onclick=addMatrixFromCsv>Create</button>
+        </div>
+    </div>
+</Modal>
+
+@code {
+    private Modal? MatrixMaker;
+    private int createMatrixRows = 2;
+    private int createMatrixColumns = 2;
+    private void showMatrixNxMCreator() {
+        MatrixMaker?.Show();
+    }
+    private void createMatrixNxM() {
+        Builder?.AddMatrix(createMatrixRows, createMatrixColumns);
+        MatrixMaker?.Hide();
+    }
+    private Modal? MatrixIdentityMaker;
+    private void showIdentMatrixNxNCreator() {
+        MatrixIdentityMaker?.Show();
+    }
+    private void createIdentMatrixNxN() {
+        Builder?.AddMatrixIdentity(createMatrixRows);
+        MatrixIdentityMaker?.Hide();
+    }
+    private Modal? MatrixFromCsvMaker;
+    private bool csv2MatrixHasHeaders;
+    private void showCsvToMatrixMaker() {
+        MatrixFromCsvMaker?.Show();
+    }
+    private IO.CsvFile? fileToConvertToMatrix;
+    private async Task loadCsvForMatrix(Microsoft.AspNetCore.Components.Forms.InputFileChangeEventArgs e) {
+        this.fileToConvertToMatrix = null;
+        foreach (var path in e.GetMultipleFiles(1)) {
+            using MemoryStream ms = new MemoryStream();
+            await path.OpenReadStream(maxAllowedSize: 512000 * 4).CopyToAsync(ms);
+            ms.Position = 0;
+
+            using var reader = new StreamReader(ms);
+            var contents = reader.ReadToEnd();
+            if (ReferenceEquals(contents, null))
+                return;
+            
+            this.fileToConvertToMatrix = IO.CsvFile.Parse(',', contents);
+        }
+    }
+    private void addMatrixFromCsv() {
+        if (fileToConvertToMatrix is null)
+            return;
+        var mtx = fileToConvertToMatrix.ToMatrix(this.csv2MatrixHasHeaders);
+        Builder?.AddMatrix(mtx); 
+        MatrixFromCsvMaker?.Hide();
+    }
+}

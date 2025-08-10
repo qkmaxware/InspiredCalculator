@@ -1,0 +1,41 @@
+#Documents {
+    width: 100%;
+}
+
+#Documents>.panel {
+    position: relative;
+}
+
+header {
+    background-color: rgb(49, 49, 49);
+}
+
+header.fixed {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+}
+
+.filename {
+    display: none;
+    text-align: center;
+}
+
+@media print {
+    header {
+        display: none;
+    }
+    .filename {
+        display: block;
+    }
+}
+
+.tab {
+    
+}
+
+.active {
+    background-color: rgb(48, 140, 170);
+}

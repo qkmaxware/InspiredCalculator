@@ -1,0 +1,87 @@
+﻿@page "/"
+
+@using InspiredCalculator.Components
+@using Qkmaxware.Cas
+
+<CascadingValue Value=@this>
+    <DefaultLayout>
+        <Ribbon>
+            <RibbonBlock Title="File">
+
+            </RibbonBlock>
+            <RibbonBlock Title="Something Else">
+                
+            </RibbonBlock>
+            <RibbonBlock Title="Yet Another">
+                
+            </RibbonBlock>
+        </Ribbon>
+        <Navigator>
+            <Listing @ref=listing Variables=@variables></Listing>
+        </Navigator>
+        <Body>
+            <DocumentCollection @ref=documents></DocumentCollection>
+        </Body>
+        <Footer>
+            Copyright
+        </Footer>
+    </DefaultLayout>
+
+    <Input></Input>
+</CascadingValue>
+
+@code {
+
+    private DocumentCollection? documents;
+    private Listing? listing;
+
+    public DocumentCollection? GetDocumentCollection() => documents;
+    public ExpressionBuilder? Builder => documents?.GetBuilder();
+
+    protected override async Task OnAfterRenderAsync(bool firstRender){
+        await base.OnAfterRenderAsync(firstRender);
+        if (!firstRender)
+            return;
+
+        this.documents?.MakeDocument("Scratchpad");
+    }
+
+    public async Task SubmitExpression() {
+        var sideEffects = new SideEffects(
+            vars: new System.Collections.ObjectModel.ReadOnlyDictionary<string, IExpression>(variables)
+        );
+        var mode = documents?.GetBuilder()?.Mode ?? ExpressionBuilder.BuilderMode.FreeType;
+        object? expr =  mode switch {
+            ExpressionBuilder.BuilderMode.Expression => documents?.GetBuilder()?.GetInputExpression(),
+            _ => documents?.GetBuilder()?.GetText()
+        };
+        var document = documents?.GetActiveDocument();
+        var History = document?.History;
+        if (expr is not null && History is not null) {
+            var history = expr switch {
+                TreeBuilderNode e => new History.Record(e, e.MakeExpression(sideEffects).IterativeSimplify()),
+                _ => new History.Record(expr?.ToString())
+            };
+            history.Attachments.AddRange(sideEffects.Graphics);
+            History.Add(history);
+            if (documents is not null)
+                await documents.RepaintAsync();
+            documents?.GetBuilder()?.Clear();
+            if (listing is not null) {
+                if (history.Result is IExpression ansExpression)
+                    sideEffects.Assignments["ans"] = ansExpression; // Set the answer variable
+                await UpdateVariables(sideEffects.Assignments);
+            }
+            //await ScrollDisplayToBottom();
+        } 
+    }
+
+    private Dictionary<string, IExpression> variables = new Dictionary<string, IExpression>();
+
+    public async Task UpdateVariables(Dictionary<string, IExpression> variables) {
+        foreach (var kv in variables)
+            this.variables[kv.Key] = kv.Value;
+
+        await InvokeAsync(StateHasChanged);
+    }
+}

@@ -1,0 +1,31 @@
+@inherits FunctionListing
+
+<div class="w3-bar-block">
+    <button class="w3-button w3-bar-item" @onclick=@(() => { addSin(); })><span class="symbol">sin</span> Sine</button>
+    <button class="w3-button w3-bar-item" @onclick=@(() => { addCos(); })><span class="symbol">cos</span> Cosine</button>
+    <button class="w3-button w3-bar-item" @onclick=@(() => { addTan(); })><span class="symbol">tan</span> Tangent</button>
+    <button class="w3-button w3-bar-item" @onclick=@(() => { addASin(); })><span class="symbol">asin</span> Arcsine</button>
+    <button class="w3-button w3-bar-item" @onclick=@(() => { addACos(); })><span class="symbol">acos</span> Arccosine</button>
+    <button class="w3-button w3-bar-item" @onclick=@(() => { addATan(); })><span class="symbol">atan</span> Arctangent</button>
+</div>
+
+@code {
+    private void addSin() {
+        AddFunction(nameof(Qkmaxware.Cas.Trig.Sin), transformer: (arg) => Qkmaxware.Cas.Trig.Sin(arg));
+    }
+    private void addCos() {
+        AddFunction(nameof(Qkmaxware.Cas.Trig.Cos), transformer: (arg) => Qkmaxware.Cas.Trig.Cos(arg));
+    }
+    private void addTan() {
+        AddFunction(nameof(Qkmaxware.Cas.Trig.Tan), transformer: (arg) => Qkmaxware.Cas.Trig.Tan(arg));
+    }
+    private void addASin() {
+        AddFunction(nameof(Qkmaxware.Cas.Trig.Asin), transformer: (arg) => Qkmaxware.Cas.Trig.Asin(arg));
+    }
+    private void addACos() {
+        AddFunction(nameof(Qkmaxware.Cas.Trig.Acos), transformer: (arg) => Qkmaxware.Cas.Trig.Acos(arg));
+    }
+    private void addATan() {
+        AddFunction(nameof(Qkmaxware.Cas.Trig.Atan), transformer: (arg) => Qkmaxware.Cas.Trig.Atan(arg));
+    }
+}
