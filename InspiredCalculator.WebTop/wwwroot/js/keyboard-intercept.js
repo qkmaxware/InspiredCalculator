@@ -16,7 +16,7 @@ document.addEventListener("keydown", function(event) {
         if (event.code === "ShiftLeft" || event.code === "ShiftRight" || event.code === "ControlLeft" || event.code === "ControlRight" || event.code === "AltLeft" || event.code === "AltRight") {
             return;
         }
-        DotNet.invokeMethodAsync('InspiredCalculator.Desktop', 'Input.KeyboardIntercept', event.ctrlKey, event.shiftKey, event.code, event.key);
+        DotNet.invokeMethodAsync('InspiredCalculator.WebTop', 'Input.KeyboardIntercept', event.ctrlKey, event.shiftKey, event.code, event.key);
     } catch (e) {
         console.log(e);
     }

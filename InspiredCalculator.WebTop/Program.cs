@@ -1,13 +1,15 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
-using ElectronNET.API;
-using ElectronNET.API.Entities;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
 builder.Services.AddServerSideBlazor();
+
+builder.Services.AddScoped<InspiredCalculator.Js.Alerts>();
+builder.Services.AddScoped<InspiredCalculator.Js.Printing>();
+builder.Services.AddScoped<InspiredCalculator.Js.Plotly>();
 
 var app = builder.Build();
 
@@ -28,17 +30,4 @@ app.UseRouting();
 app.MapBlazorHub();
 app.MapFallbackToPage("/_Host");
 
-if (HybridSupport.IsElectronActive){
-    await app.StartAsync();
-    var browserWindow = await Electron.WindowManager.CreateWindowAsync();
-    
-    #if DEBUG
-    #else
-    browserWindow.RemoveMenu();         // Remove menu in published builds
-    #endif
-
-    app.WaitForShutdown();
-}
-else {
-    app.Run();
-}
+app.Run();

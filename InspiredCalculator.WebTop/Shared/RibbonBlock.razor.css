@@ -1,0 +1,36 @@
+section {
+    display: inline-block;
+    position: relative;
+    border-right: 1px solid grey;
+    background-color: transparent !important;
+    color: white;
+}
+
+section:last-child {
+    border-right: none;
+}
+
+button {
+    background-color: transparent;
+    color: white;
+    text-align: center;
+    overflow: hide;
+    text-wrap: nowrap;
+    cursor: pointer;
+}
+
+section>.w3-dropdown-content {
+    background-color: black;
+    color: white;
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    z-index: 20;
+}
+
+section:hover>.w3-dropdown-content {
+    display: block;
+}

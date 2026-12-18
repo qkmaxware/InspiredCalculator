@@ -393,11 +393,30 @@
             text.Append('+'); StateHasChanged(); return;
         }
 
+        AddLeftAssociativeOperator<AddOperatorInputMode, SubOperatorInputMode>(new AddOperatorInputMode());
+    }
+
+    public void AddSubtraction() {
+        if (Mode == BuilderMode.FreeType) {
+            text.Append('-'); StateHasChanged(); return;
+        }
+
+        AddLeftAssociativeOperator<AddOperatorInputMode, SubOperatorInputMode>(new SubOperatorInputMode());
+    }
+
+    private void AddLeftAssociativeOperator<TSamePrecedence>(BinaryOperatorInputMode mode)
+    {
         var node = Selected;
         var parent = node.GetParent();
+        while (parent is not null
+            && (parent.Mode is TSamePrecedence)
+            && ReferenceEquals(parent.GetChild(1), node)) {
+            node = parent;
+            parent = node.GetParent();
+        }
 
         var op = new TreeBuilderNode();
-        var mode = new AddOperatorInputMode(); op.ReconfigureMode(mode);
+        op.ReconfigureMode(mode);
         if (parent is not null) {
             parent.ReplaceChild(node, op);
         } else {
@@ -408,16 +427,65 @@
         this.Select(op.TryGetChild(1) ?? op);
     }
 
-    public void AddSubtraction() {
-        if (Mode == BuilderMode.FreeType) {
-            text.Append('-'); StateHasChanged(); return;
-        }
-
+    private void AddLeftAssociativeOperator<TSamePrecedence1, TSamePrecedence2>(BinaryOperatorInputMode mode)
+    {
         var node = Selected;
         var parent = node.GetParent();
+        while (parent is not null
+            && (parent.Mode is TSamePrecedence1 or TSamePrecedence2)
+            && ReferenceEquals(parent.GetChild(1), node)) {
+            node = parent;
+            parent = node.GetParent();
+        }
 
         var op = new TreeBuilderNode();
-        var mode = new SubOperatorInputMode(); op.ReconfigureMode(mode);
+        op.ReconfigureMode(mode);
+        if (parent is not null) {
+            parent.ReplaceChild(node, op);
+        } else {
+            this.root = op;
+        }
+
+        op.SetChild(0, node);
+        this.Select(op.TryGetChild(1) ?? op);
+    }
+
+    private void AddLeftAssociativeOperator<TSamePrecedence1, TSamePrecedence2, TSamePrecedence3>(BinaryOperatorInputMode mode)
+    {
+        var node = Selected;
+        var parent = node.GetParent();
+        while (parent is not null
+            && (parent.Mode is TSamePrecedence1 or TSamePrecedence2 or TSamePrecedence3)
+            && ReferenceEquals(parent.GetChild(1), node)) {
+            node = parent;
+            parent = node.GetParent();
+        }
+
+        var op = new TreeBuilderNode();
+        op.ReconfigureMode(mode);
+        if (parent is not null) {
+            parent.ReplaceChild(node, op);
+        } else {
+            this.root = op;
+        }
+
+        op.SetChild(0, node);
+        this.Select(op.TryGetChild(1) ?? op);
+    }
+
+    private void AddLeftAssociativeOperator<TSamePrecedence1, TSamePrecedence2, TSamePrecedence3, TSamePrecedence4>(BinaryOperatorInputMode mode)
+    {
+        var node = Selected;
+        var parent = node.GetParent();
+        while (parent is not null
+            && (parent.Mode is TSamePrecedence1 or TSamePrecedence2 or TSamePrecedence3 or TSamePrecedence4)
+            && ReferenceEquals(parent.GetChild(1), node)) {
+            node = parent;
+            parent = node.GetParent();
+        }
+
+        var op = new TreeBuilderNode();
+        op.ReconfigureMode(mode);
         if (parent is not null) {
             parent.ReplaceChild(node, op);
         } else {
@@ -433,19 +501,7 @@
             text.Append('×'); StateHasChanged(); return;
         }
 
-        var node = Selected;
-        var parent = node.GetParent();
-
-        var op = new TreeBuilderNode();
-        var mode = new MulOperatorInputMode(); op.ReconfigureMode(mode);
-        if (parent is not null) {
-            parent.ReplaceChild(node, op);
-        } else {
-            this.root = op;
-        }
-
-        op.SetChild(0, node);
-        this.Select(op.TryGetChild(1) ?? op);
+        AddLeftAssociativeOperator<MulOperatorInputMode, DivOperatorInputMode>(new MulOperatorInputMode());
     }
     public void AddNegate() {
         if (Mode == BuilderMode.FreeType) {
@@ -476,19 +532,7 @@
             text.Append('÷'); StateHasChanged(); return;
         }
 
-        var node = Selected;
-        var parent = node.GetParent();
-
-        var op = new TreeBuilderNode();
-        var mode = new DivOperatorInputMode(); op.ReconfigureMode(mode);
-        if (parent is not null) {
-            parent.ReplaceChild(node, op);
-        } else {
-            this.root = op;
-        }
-
-        op.SetChild(0, node);
-        this.Select(op.TryGetChild(1) ?? op);
+        AddLeftAssociativeOperator<MulOperatorInputMode, DivOperatorInputMode>(new DivOperatorInputMode());
     }
 
     public void AddPower() {

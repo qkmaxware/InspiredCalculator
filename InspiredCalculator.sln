@@ -5,7 +5,7 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InspiredCalculator.Web", "InspiredCalculator.Web\InspiredCalculator.Web.csproj", "{96649E9A-2B42-42FC-B61C-BBD62945E54E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InspiredCalculator.Desktop", "InspiredCalculator.Desktop\InspiredCalculator.Desktop.csproj", "{2D4A57F3-673F-4E27-B078-3A21B58CCA79}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InspiredCalculator.WebTop", "InspiredCalculator.WebTop\InspiredCalculator.WebTop.csproj", "{2D4A57F3-673F-4E27-B078-3A21B58CCA79}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InspiredCalculator.Components", "InspiredCalculator.Components\InspiredCalculator.Components.csproj", "{17E7C529-9D6A-4B36-8109-414B8F2EA9AF}"
 EndProject
@@ -13,9 +13,6 @@ Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
-	EndGlobalSection
-	GlobalSection(SolutionProperties) = preSolution
-		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{96649E9A-2B42-42FC-B61C-BBD62945E54E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
@@ -30,5 +27,8 @@ Global
 		{17E7C529-9D6A-4B36-8109-414B8F2EA9AF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{17E7C529-9D6A-4B36-8109-414B8F2EA9AF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{17E7C529-9D6A-4B36-8109-414B8F2EA9AF}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
 	EndGlobalSection
 EndGlobal

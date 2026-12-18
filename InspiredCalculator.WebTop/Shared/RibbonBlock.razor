@@ -1,0 +1,11 @@
+<section class="w3-bar-block w3-dropdown-hover">
+    <button class="w3-button">@Title</button>
+    <div class="w3-dropdown-content w3-card-4">
+        @ChildContent
+    </div>
+</section>
+
+@code {
+    [Parameter] public string? Title {get; set;}
+    [Parameter] public RenderFragment? ChildContent {get; set;}
+}
