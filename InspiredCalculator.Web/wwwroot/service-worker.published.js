@@ -33,6 +33,12 @@ async function onActivate(event) {
 }
 
 async function onFetch(event) {
+    const requestPath = new URL(event.request.url).pathname;
+    const desktopPath = new URL('Desktop/', self.registration.scope).pathname;
+    if (requestPath === desktopPath.slice(0, -1) || requestPath.startsWith(desktopPath)) {
+        return fetch(event.request);
+    }
+
     let cachedResponse = null;
     if (event.request.method === 'GET') {
         // For all navigation requests, try to serve index.html from cache
