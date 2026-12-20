@@ -1,0 +1,10 @@
+.header {
+    cursor: pointer;
+    background-color: rgb(48, 140, 170);
+    user-select: none;
+    padding: 4px 8px;
+}
+
+.content {
+    background-color: inherit;
+}

@@ -1,0 +1,58 @@
+@using InspiredCalculator.Components
+@using InspiredCalculator.Components.BuilderUtils
+@using Qkmaxware.Cas
+
+<BarAccordion Title="Numeric Functions">
+    <div class="content">
+        <NumericFunctions Builder=@Builder></NumericFunctions>
+        <TrigonometicFunctions Builder=@Builder></TrigonometicFunctions>
+    </div>
+</BarAccordion>
+
+<BarAccordion Title="Calculus">
+    <div class="content">
+        <CalculusTemplateListing Builder=@Builder></CalculusTemplateListing>
+    </div>
+</BarAccordion>
+
+<BarAccordion Title="Matrix Operations">
+    <div class="content">
+        <MatrixFunctions Builder=@Builder></MatrixFunctions>
+        <MatrixTemplateListing Builder=@Builder></MatrixTemplateListing>
+    </div>
+</BarAccordion>
+
+<BarAccordion Title="Units of Measure">
+    <div class="content">
+        <ConversionFunctions Builder=@Builder></ConversionFunctions>
+    </div>
+</BarAccordion>
+
+<BarAccordion Title="Constant & Symbols">
+    <div class="content">
+        <ConstantListing Builder=@Builder></ConstantListing>
+        <SymbolSetListing Builder=@Builder></SymbolSetListing>
+    </div>
+</BarAccordion>
+
+<BarAccordion Title="User Variables" AutoOpen=true>
+    <div class="content w3-bar-block">
+        @if (Variables is not null) {
+        foreach (var (key, value) in Variables) {
+            var var_name = key;
+            var var_value = value;
+            <button class="w3-button w3-bar-item" @onclick=@(() => { Builder?.AddSymbol(var_name); })>
+                <span>@var_name</span>
+                <div class="value" style="text-align: right;">
+                    <ExpressionRenderer Expression=@(var_value)></ExpressionRenderer>
+                </div>
+            </button>
+        }}
+    </div>
+</BarAccordion>
+
+@code {
+    [CascadingParameter] public Pages.Index? Page {get; set;}
+    [Parameter] public Dictionary<string, IExpression>? Variables {get; set;}
+    public ExpressionBuilder? Builder => Page?.GetDocumentCollection()?.GetBuilder();
+}

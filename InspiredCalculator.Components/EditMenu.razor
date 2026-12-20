@@ -1,0 +1,25 @@
+<div class="w3-bar-block">
+    <button class="w3-button w3-bar-item" @onclick=documentVariables>Clear Variables</button>
+    <button class="w3-button w3-bar-item" @onclick=documentClearHistory>Clear History</button>
+</div>
+
+@code {
+    [Parameter]
+    public IVariableManager? Variables {get; set;}
+    [Parameter]
+    public DocumentCollection? Documents {get; set;}
+
+    [Parameter]
+    public Action? Close {get; set;}
+
+    private void documentVariables() {
+        this.Variables?.ClearVariables();
+        Close?.Invoke();
+    }
+    private void documentClearHistory() {
+        this.Documents?.GetActiveDocument()?.History?.Clear();
+        this.Documents?.Repaint();
+        Close?.Invoke();
+    }
+
+}

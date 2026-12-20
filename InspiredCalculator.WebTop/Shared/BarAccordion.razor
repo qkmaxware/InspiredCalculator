@@ -1,0 +1,26 @@
+<div class="accordion">
+    <div class="header" @onclick=toggle>
+        <span class="expand">@if(isOpen) { <text>-</text> } else { <text>+</text> }</span> <span>@Title</span>
+    </div>
+    <div class="content">
+    @if (isOpen) {
+        @ChildContent
+    }
+    </div>
+</div>
+
+@code {
+    private bool isOpen;
+    [Parameter] public bool AutoOpen {get; set;}
+    [Parameter] public string? Title {get; set;}
+    [Parameter] public RenderFragment? ChildContent {get; set;}
+
+    protected override void OnInitialized() {
+        if (AutoOpen)
+            isOpen = true;
+    }
+
+    private void toggle() {
+        isOpen = !isOpen;
+    }
+}

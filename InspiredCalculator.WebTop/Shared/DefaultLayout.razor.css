@@ -1,0 +1,59 @@
+#container {
+    width: 100dvw;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background-color: rgb(28, 28, 28);
+    white-space: normal;
+    overflow: visible;
+    position: relative;
+    z-index: 10;
+    min-height: 28px;
+    flex-shrink: 0;
+}
+
+footer {
+    background-color: rgb(28, 28, 28);
+    padding: 2px 4px;
+    text-align: right;
+}   
+
+section {
+    flex: 1;
+    overflow: auto;
+    display: flex;
+    flex-direction: row;
+}
+
+section>nav {
+    width: 256px;
+    max-width: 50dvw;
+    resize: horizontal;
+    overflow: auto;
+    background-color: rgb(49, 49, 49);
+    box-shadow: 0px 0px 10px black;
+    z-index: 1;
+    border-right: 1px solid black;
+}
+
+section>main {
+    flex: 1;
+    overflow: auto;
+}
+
+@media print { 
+    header {
+        display: none;
+    }
+
+    footer {
+        display: none;;
+    }
+
+    section>nav {
+        display: none;
+    }
+}

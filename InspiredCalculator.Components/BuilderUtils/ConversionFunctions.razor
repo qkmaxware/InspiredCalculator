@@ -1,0 +1,19 @@
+@inherits FunctionListing
+
+<Accordion Title="Conversions">
+<div class="w3-bar-block">
+    <button class="w3-button w3-bar-item" @onclick=@(() => { addConversion(UOM.Angles); })><span class="symbol">convert<sub>@UOM.Angles.Name</sub></span> Convert between different angular measurements.</button>
+    <button class="w3-button w3-bar-item" @onclick=@(() => { addConversion(UOM.Temperature); })><span class="symbol">convert<sub>@UOM.Temperature.Name</sub></span> Convert between different temperature measurements.</button>
+    <button class="w3-button w3-bar-item" @onclick=@(() => { addConversion(UOM.Length); })><span class="symbol">convert<sub>@UOM.Length.Name</sub></span> Convert between different length measurements.</button>
+    <button class="w3-button w3-bar-item" @onclick=@(() => { addConversion(UOM.Mass); })><span class="symbol">convert<sub>@UOM.Mass.Name</sub></span> Convert between different mass measurements.</button>
+    <button class="w3-button w3-bar-item" @onclick=@(() => { addConversion(UOM.Current); })><span class="symbol">convert<sub>@UOM.Current.Name</sub></span> Convert between different electrical current measurements.</button>
+    <button class="w3-button w3-bar-item" @onclick=@(() => { addConversion(UOM.Time); })><span class="symbol">convert<sub>@UOM.Time.Name</sub></span> Convert between different time measurements.</button>
+</div>
+</Accordion>
+
+@code {
+    private void addConversion(Quantity quanta) {
+        Builder?.AddConversion(quanta);
+        OnAfterClick?.Invoke();
+    }
+}

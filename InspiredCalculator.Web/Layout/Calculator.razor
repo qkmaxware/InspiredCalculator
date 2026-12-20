@@ -1,0 +1,123 @@
+@using Qkmaxware.Cas
+@inject IJSRuntime js
+@using InspiredCalculator.Components
+@inject InspiredCalculator.Js.Alerts alert
+@inject InspiredCalculator.Js.Printing printer
+
+<PageDropdown @ref=documentMenu Title="Document">
+        <Accordion Title="File">
+            <FileMenu Documents=@Documents Close=@(() => documentMenu?.Hide())></FileMenu>
+        </Accordion>
+        <Accordion Title="Edit">
+            <EditMenu Variables=@Control Documents=@Documents Close=@(() => documentMenu?.Hide())></EditMenu>
+        </Accordion>
+        <Accordion Title="Options">
+            <div class="w3-bar-block">
+                <div class="w3-bar-item w3-row">
+                    <div class="w3-half">
+                        <b>Font-Size</b><br>
+                        <p>
+                            The size of the font for the calculator display.
+                        </p>
+                    </div>
+                    <div class="w3-half">
+                        <select @bind=viewFontSize class="w3-select">
+                            <option value="80">80%</option>
+                            <option value="100">100%</option>
+                            <option value="125">125%</option>
+                            <option value="150">150%</option>
+                            <option value="200">200%</option>
+                            <option value="400">400%</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </Accordion>
+        <div class="w3-bar-block">
+            <a href="https://github.com/qkmaxware/InspiredCalculator/wiki" target="_blank" class="w3-button w3-bar-item">Online Help</a>
+            <a href="https://github.com/qkmaxware/InspiredCalculator" target="_blank" class="w3-button w3-bar-item">Github Source</a>
+        </div>
+</PageDropdown>
+
+<div id="Calculator">
+    <div @ref=Display id="Display" style="font-size: @(viewFontSize)%">
+        <DocumentCollection @ref=Documents></DocumentCollection>
+    </div>
+    <div id="Control">
+        <Input @ref=Control Calculator=@this></Input>
+    </div>
+</div>
+
+@code {
+    private ElementReference? Display;
+    private DocumentCollection? Documents;
+    private Input? Control;
+
+    private PageDropdown? documentMenu;
+
+    public async Task ScrollDisplayToBottom() {
+        await js.InvokeVoidAsync("scrollToBottom", Display);
+    }
+
+    protected async Task PrintPage() {
+        await printer.PrintPage();
+    }
+
+    protected override void OnInitialized() {
+        base.OnInitialized();
+    }
+
+    public void NextDoc() {
+        Documents?.NextDoc();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender){
+        await base.OnAfterRenderAsync(firstRender);
+        if (!firstRender)
+            return;
+
+        this.Documents?.MakeDocument("Scratchpad");
+    }
+
+    public ExpressionBuilder? GetBuilder() => Documents?.GetBuilder();
+
+    public void ShowDocumentMenu() {
+        documentMenu?.Show();
+    }
+
+    public async Task SubmitExpression() {
+        var sideEffects = new SideEffects(
+            vars: this?.Control?.EnumerateVariables() ?? new System.Collections.ObjectModel.ReadOnlyDictionary<string, IExpression>(new Dictionary<string, IExpression>())
+        );
+        var mode = this.GetBuilder()?.Mode ?? ExpressionBuilder.BuilderMode.FreeType;
+        object? expr =  mode switch {
+            ExpressionBuilder.BuilderMode.Expression => this.GetBuilder()?.GetInputExpression(),
+            _ => this.GetBuilder()?.GetText()
+        };
+        var document = this.Documents?.GetActiveDocument();
+        var History = document?.History;
+        if (expr is not null && History is not null) {
+            var history = expr switch {
+                TreeBuilderNode e => new History.Record(e, e.MakeExpression(sideEffects).IterativeSimplify()),
+                _ => new History.Record(expr?.ToString())
+            };
+            history.Attachments.AddRange(sideEffects.Graphics);
+            History.Add(history);
+            if (Documents is not null)
+                await Documents.RepaintAsync();
+            this.GetBuilder()?.Clear();
+            if (Control is not null) {
+                if (history.Result is IExpression ansExpression)
+                    sideEffects.Assignments["ans"] = ansExpression; // Set the answer variable
+                await Control.UpdateVariables(sideEffects.Assignments);
+            }
+            await ScrollDisplayToBottom();
+        } 
+    }
+
+    #region Document Menu
+    
+    
+    private string viewFontSize = "100";
+    #endregion
+}

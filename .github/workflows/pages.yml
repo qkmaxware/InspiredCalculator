@@ -18,12 +18,14 @@ jobs:
           fetch-depth: 0
 
       - name: Setup Dotnet
-        uses: actions/setup-dotnet@v1 
+        uses: actions/setup-dotnet@latest
         with:
-          dotnet-version: '7.0.x' # SDK Version to use
+          dotnet-version: '11.0.x' # SDK Version to use
 
-      - name: Change base-tag
-        run: sed -i 's/<base href="\/" \/>/<base href="\/InspiredCalculator\/" \/>/g' wwwroot/index.html
+      - name: Change base-tags
+        run: |
+          sed -i 's/<base href="\/" \/>/<base href="\/InspiredCalculator\/" \/>/g' InspiredCalculator.Web/wwwroot/index.html
+          sed -i 's/<base href="\/" \/>/<base href="\/InspiredCalculator\/Desktop\/" \/>/g' InspiredCalculator.WebTop/wwwroot/index.html
 
       - name: Restore Packages
         env: 
@@ -35,13 +37,19 @@ jobs:
         env: 
           GITHUB_USERNAME: qkmaxware
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: dotnet publish InspiredCalculator.csproj -c Release -o .site
+        run: |
+          dotnet publish InspiredCalculator.Web/InspiredCalculator.Web.csproj -c Release -o .site
+          dotnet publish InspiredCalculator.WebTop/InspiredCalculator.WebTop.csproj -c Release -o .site/Desktop
+          cp -r .site/Desktop/wwwroot/ .site/wwwroot/Desktop
+          rm -rf .site/Desktop
 
       - name: Add .nojekyll file
         run: touch .site/wwwroot/.nojekyll
 
       - name: Custom 404
-        run: cp .site/wwwroot/index.html .site/wwwroot/404.html
+        run: |
+          cp .site/wwwroot/index.html .site/wwwroot/404.html
+          cp .site/wwwroot/Desktop/index.html .site/wwwroot/Desktop/404.html
 
       - name: Commit to Github Pages
         uses: JamesIves/github-pages-deploy-action@4.1.3

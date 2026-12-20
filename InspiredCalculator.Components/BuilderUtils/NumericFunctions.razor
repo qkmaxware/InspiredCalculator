@@ -1,0 +1,38 @@
+@inherits FunctionListing
+
+<div class="w3-bar-block">
+    <button class="w3-button w3-bar-item" @onclick=@(() => { this.addReal(); })><span class="symbol">real</span> Extract the real component of a complex number</button>
+    <button class="w3-button w3-bar-item" @onclick=@(() => { this.addImm(); })><span class="symbol">imm</span> Extract the imaginary component of a complex number</button>
+    <button class="w3-button w3-bar-item" @onclick=@(() => { this.addArg(); })><span class="symbol">arg</span> Extract the argument of a complex number</button>
+    <button class="w3-button w3-bar-item" @onclick=@(() => { this.clickEx(); })><span class="symbol">e<sup>x</sup></span> Exponential</button>
+    <button class="w3-button w3-bar-item" @onclick=@(() => { this.addLn(); })><span class="symbol">ln</span> Natural Logarithm</button>
+    <button class="w3-button w3-bar-item" @onclick=@(() => { this.click10x(); })><span class="symbol">10<sup>x</sup></span> Power of Ten</button>
+    <button class="w3-button w3-bar-item" @onclick=@(() => { this.addLog(); })><span class="symbol">log<sub>10</sub></span> Base 10 Logarithm</button>
+</div>
+
+@code {
+    private void addLog() {
+        AddFunction("Log", transformer: (arg) => Qkmaxware.Cas.Log.Log10(arg));
+    }
+    private void addLn() {
+        AddFunction(nameof(Qkmaxware.Cas.Log.Ln), transformer: (arg) => Qkmaxware.Cas.Log.Ln(arg));
+    }   
+    private void addArg() {
+        AddFunction(nameof(Qkmaxware.Cas.Complex.Arg), transformer: (arg) => Qkmaxware.Cas.Complex.Arg(arg));
+    }
+    private void addReal() {
+        AddFunction("real", transformer: (arg) => Qkmaxware.Cas.Complex.ExtractReal(arg));
+    }
+    private void addImm() {
+        AddFunction("imm", transformer: (arg) => Qkmaxware.Cas.Complex.ExtractImaginary(arg));
+    }
+
+    private void clickEx() {
+        Builder?.AddExponential();
+        OnAfterClick?.Invoke();
+    }
+    private void click10x() {
+        Builder?.Add10ToThePowerOf();   
+        OnAfterClick?.Invoke();
+    }
+}

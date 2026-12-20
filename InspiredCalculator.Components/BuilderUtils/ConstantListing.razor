@@ -1,0 +1,26 @@
+@inherits FunctionListing
+
+@foreach (var group in Constant.ConstantByGroup) {
+    <Accordion Title=@group.Key>
+        <div class="w3-bar-block">
+        @foreach (var constant in group) {
+                var self = constant;
+        <button class="w3-button w3-bar-item" @onclick=@(() => { addConstant(self); })>
+            <span class="symbol">@self.RootSymbol<sub>@self.SubscriptSymbol</sub></span> @self.Description <br>
+            <div class="value">
+                @(self.Value)@(self.UnitOfMeasure)
+            </div>
+        </button>
+        }
+        </div>
+    </Accordion>        
+}
+
+@code {
+    private void addConstant(Constant? constant) {
+        if (constant is null) 
+            return;
+        Builder?.AddConstant(constant);
+        OnAfterClick?.Invoke();
+    }
+}

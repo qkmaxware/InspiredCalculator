@@ -1,0 +1,19 @@
+@inherits FunctionListing
+
+<div class="w3-bar-block">
+    <button class="w3-button w3-bar-item" @onclick=@(() => { makeDerivative(); OnAfterClick?.Invoke(); })><img src="icons/derivative.svg" class="icon large"> Derivative of a function</button>
+    <button class="w3-button w3-bar-item" @onclick=@(() => { makeIndefIntegral(); OnAfterClick?.Invoke(); })><img src="icons/integral.indefinite.svg" class="icon large"> Indefinite integral of a function</button>
+    <button class="w3-button w3-bar-item" @onclick=@(() => { makeDefIntegral(); OnAfterClick?.Invoke(); })><img src="icons/integral.definite.svg" class="icon large"> Definite intrgral of a function</button>
+</div>
+
+@code {
+    private void makeDerivative() {
+        Builder?.AddDerivative();
+    }
+    private void makeIndefIntegral() {
+        Builder?.AddIndefIntegral();
+    }
+    private void makeDefIntegral() {
+        Builder?.AddDefIntegral();
+    }
+}

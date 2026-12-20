@@ -1,0 +1,23 @@
+<div id="container">
+    <header>
+        @Ribbon
+    </header>
+    <section>
+        <nav>
+            @Navigator
+        </nav>
+        <main>
+            @Body
+        </main>
+    </section>
+    <footer>
+        @Footer
+    </footer>
+</div>
+
+@code {
+    [Parameter] public RenderFragment? Ribbon {get; set;}
+    [Parameter] public RenderFragment? Navigator {get; set;}
+    [Parameter] public RenderFragment? Body {get; set;}
+    [Parameter] public RenderFragment? Footer {get; set;}
+}

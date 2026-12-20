@@ -1,0 +1,122 @@
+﻿@page "/"
+@implements IVariableManager
+@using InspiredCalculator.Components
+@using Qkmaxware.Cas
+
+<CascadingValue Value=@this>
+    <DefaultLayout>
+        <Ribbon>
+            <RibbonBlock Title="File">
+                <FileMenu Documents=@documents></FileMenu>
+            </RibbonBlock>
+            <RibbonBlock Title="Edit">
+                <EditMenu Variables=@this Documents=@documents></EditMenu>
+            </RibbonBlock>
+            <RibbonBlock Title="Options">
+                <div class="w3-bar-block">
+                <div class="w3-bar-item w3-row">
+                    <div class="w3-half">
+                        <b>Font-Size</b><br>
+                        <p>
+                            The size of the font for the calculator display.
+                        </p>
+                    </div>
+                    <div class="w3-half">
+                        <select @bind=viewFontSize class="w3-select">
+                            <option value="80">80%</option>
+                            <option value="100">100%</option>
+                            <option value="125">125%</option>
+                            <option value="150">150%</option>
+                            <option value="200">200%</option>
+                            <option value="400">400%</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            </RibbonBlock>
+            <RibbonBlock Title="Help">
+                <div class="w3-bar-block">
+                    <a href="https://github.com/qkmaxware/InspiredCalculator/wiki" target="_blank" class="w3-button w3-bar-item">Online Help</a>
+                    <a href="https://github.com/qkmaxware/InspiredCalculator" target="_blank" class="w3-button w3-bar-item">Github Source</a>
+                </div>
+            </RibbonBlock>
+        </Ribbon>
+        <Navigator>
+            <Listing @ref=listing Variables=@variables></Listing>
+        </Navigator>
+        <Body>
+            <div style="font-size: @(viewFontSize)%">
+                <DocumentCollection @ref=documents></DocumentCollection>
+            </div>
+        </Body>
+        <Footer>
+            Copyright
+        </Footer>
+    </DefaultLayout>
+
+    <Input></Input>
+</CascadingValue>
+
+@code {
+
+    private DocumentCollection? documents;
+    private Listing? listing;
+
+    public DocumentCollection? GetDocumentCollection() => documents;
+    public ExpressionBuilder? Builder => documents?.GetBuilder();
+
+    protected override async Task OnAfterRenderAsync(bool firstRender){
+        await base.OnAfterRenderAsync(firstRender);
+        if (!firstRender)
+            return;
+
+        this.documents?.MakeDocument("Scratchpad");
+    }
+
+    public async Task SubmitExpression() {
+        var sideEffects = new SideEffects(
+            vars: new System.Collections.ObjectModel.ReadOnlyDictionary<string, IExpression>(variables)
+        );
+        var mode = documents?.GetBuilder()?.Mode ?? ExpressionBuilder.BuilderMode.FreeType;
+        object? expr =  mode switch {
+            ExpressionBuilder.BuilderMode.Expression => documents?.GetBuilder()?.GetInputExpression(),
+            _ => documents?.GetBuilder()?.GetText()
+        };
+        var document = documents?.GetActiveDocument();
+        var History = document?.History;
+        if (expr is not null && History is not null) {
+            var history = expr switch {
+                TreeBuilderNode e => new History.Record(e, e.MakeExpression(sideEffects).IterativeSimplify()),
+                _ => new History.Record(expr?.ToString())
+            };
+            history.Attachments.AddRange(sideEffects.Graphics);
+            History.Add(history);
+            if (documents is not null)
+                await documents.RepaintAsync();
+            documents?.GetBuilder()?.Clear();
+            if (listing is not null) {
+                if (history.Result is IExpression ansExpression)
+                    sideEffects.Assignments["ans"] = ansExpression; // Set the answer variable
+                await UpdateVariables(sideEffects.Assignments);
+            }
+            //await ScrollDisplayToBottom();
+        } 
+    }
+
+    private Dictionary<string, IExpression> variables = new Dictionary<string, IExpression>();
+
+    public void ClearVariables()
+    {
+        variables.Clear();
+        StateHasChanged();
+    }
+
+    public async Task UpdateVariables(Dictionary<string, IExpression> variables) {
+        foreach (var kv in variables)
+            this.variables[kv.Key] = kv.Value;
+
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private string viewFontSize = "100";
+}

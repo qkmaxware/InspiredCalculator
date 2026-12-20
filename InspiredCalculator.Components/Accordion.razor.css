@@ -1,0 +1,16 @@
+.accordion {
+    padding-bottom: 8px;
+}
+
+.expand {
+    border: 1px solid rgb(83, 83, 83);
+    padding: 2px;
+    cursor: pointer;
+    width: 2em;
+    display: inline-block;
+    text-align: center;
+}
+
+.accordion .content {
+    padding-left: 1em;
+}

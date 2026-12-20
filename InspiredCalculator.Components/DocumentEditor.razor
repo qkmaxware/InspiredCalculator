@@ -1,0 +1,16 @@
+@if (Document is not null) {
+<HistoryRenderer History=@(Document.History)></HistoryRenderer>
+}
+<div class="w3-padding">
+    <div style="padding-left: 1em; padding-right: 1em">
+    <ExpressionBuilder @ref=Builder></ExpressionBuilder>
+    </div>
+</div> 
+
+@code {
+    [Parameter] public Document? Document {get; set;}
+
+    private ExpressionBuilder? Builder;
+
+    public ExpressionBuilder? GetBuilder() => Builder;
+}
