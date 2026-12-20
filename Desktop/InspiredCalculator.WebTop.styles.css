@@ -1,0 +1,116 @@
+@import '_content/InspiredCalculator.Components/InspiredCalculator.Components.f3hkmberhh.bundle.scp.css';
+
+/* /Shared/BarAccordion.razor.rz.scp.css */
+.header[b-o71fe5mzyd] {
+    cursor: pointer;
+    background-color: rgb(48, 140, 170);
+    user-select: none;
+    padding: 4px 8px;
+}
+
+.content[b-o71fe5mzyd] {
+    background-color: inherit;
+}
+/* /Shared/DefaultLayout.razor.rz.scp.css */
+#container[b-g2jtbfyos1] {
+    width: 100dvw;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+header[b-g2jtbfyos1] {
+    background-color: rgb(28, 28, 28);
+    white-space: normal;
+    overflow: visible;
+    position: relative;
+    z-index: 10;
+    min-height: 28px;
+    flex-shrink: 0;
+}
+
+footer[b-g2jtbfyos1] {
+    background-color: rgb(28, 28, 28);
+    padding: 2px 4px;
+    text-align: right;
+}   
+
+section[b-g2jtbfyos1] {
+    flex: 1;
+    overflow: auto;
+    display: flex;
+    flex-direction: row;
+}
+
+section>nav[b-g2jtbfyos1] {
+    width: 256px;
+    max-width: 50dvw;
+    resize: horizontal;
+    overflow: auto;
+    background-color: rgb(49, 49, 49);
+    box-shadow: 0px 0px 10px black;
+    z-index: 1;
+    border-right: 1px solid black;
+}
+
+section>main[b-g2jtbfyos1] {
+    flex: 1;
+    overflow: auto;
+}
+
+@media print { 
+    header[b-g2jtbfyos1] {
+        display: none;
+    }
+
+    footer[b-g2jtbfyos1] {
+        display: none;;
+    }
+
+    section>nav[b-g2jtbfyos1] {
+        display: none;
+    }
+}
+/* /Shared/Listing.razor.rz.scp.css */
+.content[b-bvw3d14ny7] {
+    background-color: rgb(61, 61, 61);
+    padding-top: 2px;
+    min-height: 2em;
+}
+/* /Shared/RibbonBlock.razor.rz.scp.css */
+section[b-h2pqkclgei] {
+    display: inline-block;
+    position: relative;
+    border-right: 1px solid grey;
+    background-color: transparent !important;
+    color: white;
+}
+
+section:last-child[b-h2pqkclgei] {
+    border-right: none;
+}
+
+button[b-h2pqkclgei] {
+    background-color: transparent;
+    color: white;
+    text-align: center;
+    overflow: hide;
+    text-wrap: nowrap;
+    cursor: pointer;
+}
+
+section>.w3-dropdown-content[b-h2pqkclgei] {
+    background-color: black;
+    color: white;
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    z-index: 20;
+}
+
+section:hover>.w3-dropdown-content[b-h2pqkclgei] {
+    display: block;
+}

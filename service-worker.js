@@ -1,3 +1,4 @@
+/* Manifest version: yQeX3Dby */
 // Caution! Be sure you understand the caveats before publishing an application with
 // offline support. See https://aka.ms/blazor-offline-considerations
 
@@ -33,6 +34,12 @@ async function onActivate(event) {
 }
 
 async function onFetch(event) {
+    const requestPath = new URL(event.request.url).pathname;
+    const desktopPath = new URL('Desktop/', self.registration.scope).pathname;
+    if (requestPath === desktopPath.slice(0, -1) || requestPath.startsWith(desktopPath)) {
+        return fetch(event.request);
+    }
+
     let cachedResponse = null;
     if (event.request.method === 'GET') {
         // For all navigation requests, try to serve index.html from cache
@@ -46,4 +53,3 @@ async function onFetch(event) {
 
     return cachedResponse || fetch(event.request);
 }
-/* Manifest version: GbyAWeuj */

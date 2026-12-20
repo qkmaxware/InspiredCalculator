@@ -1,0 +1,35 @@
+.symbol {
+    color: rgba(17, 255, 0, 255);
+}
+
+.value {
+    text-align: right;
+}
+
+@media print { 
+    .symbol {
+        color: black;
+    }
+    .value {
+        color: black;
+    }
+
+    input {
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: black;
+        outline: none;
+    }
+
+    select {
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: black;
+        outline: none;
+    }
+    select option {
+        color: black;
+    }
+}

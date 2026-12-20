@@ -1,0 +1,509 @@
+/* _content/InspiredCalculator.Components/Accordion.razor.rz.scp.css */
+.accordion[b-nvpt711ssx] {
+    padding-bottom: 8px;
+}
+
+.expand[b-nvpt711ssx] {
+    border: 1px solid rgb(83, 83, 83);
+    padding: 2px;
+    cursor: pointer;
+    width: 2em;
+    display: inline-block;
+    text-align: center;
+}
+
+.accordion .content[b-nvpt711ssx] {
+    padding-left: 1em;
+}
+/* _content/InspiredCalculator.Components/DocumentCollection.razor.rz.scp.css */
+#Documents[b-12ta6cr8t1] {
+    width: 100%;
+}
+
+#Documents>.panel[b-12ta6cr8t1] {
+    position: relative;
+}
+
+header[b-12ta6cr8t1] {
+    background-color: rgb(49, 49, 49);
+}
+
+header.fixed[b-12ta6cr8t1] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+}
+
+.filename[b-12ta6cr8t1] {
+    display: none;
+    text-align: center;
+}
+
+@media print {
+    header[b-12ta6cr8t1] {
+        display: none;
+    }
+    .filename[b-12ta6cr8t1] {
+        display: block;
+    }
+}
+
+.tab[b-12ta6cr8t1] {
+    
+}
+
+.active[b-12ta6cr8t1] {
+    background-color: rgb(48, 140, 170);
+}
+/* _content/InspiredCalculator.Components/DocumentInfo.razor.rz.scp.css */
+ul p[b-9r0t9qovmg] {
+    text-align: right;
+}
+
+ul div.w3-bar-item[b-9r0t9qovmg] {
+    text-align: right;
+}
+
+ul span.w3-col[b-9r0t9qovmg] {
+    width: 85px;
+    background-color: grey;
+    text-align: center;
+}
+/* _content/InspiredCalculator.Components/ExpressionBuilder.razor.rz.scp.css */
+/*.Expression {
+    display: inline-block;
+    position: relative;
+    margin-left: 1.5em;
+}
+
+.Expression:before {
+    content: "\00a0\203A";
+    border-color: white;
+    position: absolute;
+    top: 0;
+    border-width: 2px;
+    border-style: solid;
+    border-right: 0;
+    margin-left: -1.5em;
+    width: 6px;
+    height: 100%;
+}
+
+.FreeType {
+    white-space: pre;
+}*/
+
+@media print {
+    #Builder[b-mzcqyy94i8] {
+        display: none !important;
+    }
+}
+
+.inactive[b-mzcqyy94i8] {
+    color: rgb(77, 77, 77);
+}
+.active[b-mzcqyy94i8] {
+    color: rgb(48, 140, 170);
+}
+
+.Cursor[b-mzcqyy94i8]::after {
+    content: "";
+    width: 5px;
+    height: 20px;
+    background: #ec7fff;
+    display: inline-block;
+    animation: cursor-blink-b-mzcqyy94i8 1.5s steps(2) infinite;
+}
+@keyframes cursor-blink-b-mzcqyy94i8 {
+    0% {
+      opacity: 0;
+    }
+}
+/* _content/InspiredCalculator.Components/ExpressionBuilderNode.razor.rz.scp.css */
+section[b-mfzlkiqif8] {
+    display: inline-block;
+    cursor: pointer;
+}
+
+section.empty[b-mfzlkiqif8] {
+    border-width: 1px;
+    border-style: dashed;
+    border-color: white;
+    min-width: 1.5em;
+    min-height: 0.5em;
+}
+
+section.selected[b-mfzlkiqif8] {
+    background-color: rgb(48, 140, 170);
+}
+
+.value[b-mfzlkiqif8] {
+    white-space: pre;
+}
+
+.const[b-mfzlkiqif8] {
+    color: rgba(17, 255, 0, 255); 
+}
+
+/* Subscript styles */
+sub[b-mfzlkiqif8] {
+    bottom: 0;
+    display: inline-block;
+    font-size: medium;
+    vertical-align: sub;
+    position: static;
+}
+
+/* Exponent styles */
+sup[b-mfzlkiqif8] {
+    top: 0;
+    display: inline-block;
+    font-size: medium;
+    vertical-align: super;
+    position: static;
+}
+
+/* Division styles */
+.div[b-mfzlkiqif8] {
+    text-align: center;
+}
+
+.div > .numerator[b-mfzlkiqif8] {
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+}
+
+.div > .denominator[b-mfzlkiqif8] {
+    border-top-width: 1px;
+    border-top-style: solid;
+    margin-top: -1px;
+}
+
+
+/* Matrix styles */
+table.matrix[b-mfzlkiqif8] {
+    display: inline-block;
+    position: relative;
+    margin-left: 0.5em;
+    margin-right: 0.5em;
+}
+table.matrix[b-mfzlkiqif8]:before, table.matrix[b-mfzlkiqif8]:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    border-width: 2px;
+    border-style: solid;
+    width: 6px;
+    height: 100%;
+}
+table.matrix[b-mfzlkiqif8]:before {
+    left: -6px;
+    border-right: 0;
+}
+table.matrix[b-mfzlkiqif8]:after {
+    right: -6px;
+    border-left: 0;
+}
+
+/* Parenthesis styles */
+.parenthesis[b-mfzlkiqif8] {
+    position: relative;
+    margin-left: 0.5em;
+    margin-right: 0.5em;
+}
+.parenthesis[b-mfzlkiqif8]:before, .parenthesis[b-mfzlkiqif8]:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    border-width: 2px;
+    border-style: solid;
+    border-radius: 50%;
+    width: 6px;
+    height: 100%;
+}
+.parenthesis[b-mfzlkiqif8]:before {
+    left: -6px;
+    border-right: 0;
+    border-top: 0;
+    border-bottom: 0;
+}
+.parenthesis[b-mfzlkiqif8]:after {
+    right: -6px;
+    border-left: 0;
+    border-top: 0;
+    border-bottom: 0;
+}
+
+span.error[b-mfzlkiqif8] {
+    color: red;
+}
+/* _content/InspiredCalculator.Components/ExpressionRenderer.razor.rz.scp.css */
+section[b-t6td4hukds] {
+    display: inline-block;
+}
+
+/* Subscript styles */
+sub[b-t6td4hukds] {
+    bottom: 0;
+    display: inline-block;
+    font-size: medium;
+    vertical-align: sub;
+    position: static;
+}
+
+/* Exponent styles */
+sup[b-t6td4hukds] {
+    top: 0;
+    display: inline-block;
+    font-size: medium;
+    vertical-align: super;
+    position: static;
+}
+
+/* Division styles */
+.div[b-t6td4hukds] {
+    text-align: center;
+}
+
+.div > .numerator[b-t6td4hukds] {
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+}
+
+.div > .denominator[b-t6td4hukds] {
+    border-top-width: 1px;
+    border-top-style: solid;
+    margin-top: -1px;
+}
+
+.symbol[b-t6td4hukds] {
+    white-space: pre;
+}
+
+/* Matrix styles */
+table.matrix[b-t6td4hukds] {
+    display: inline-block;
+    position: relative;
+    margin-left: 0.5em;
+    margin-right: 0.5em;
+}
+table.matrix[b-t6td4hukds]:before, table.matrix[b-t6td4hukds]:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    border-width: 2px;
+    border-style: solid;
+    width: 6px;
+    height: 100%;
+}
+table.matrix[b-t6td4hukds]:before {
+    left: -6px;
+    border-right: 0;
+}
+table.matrix[b-t6td4hukds]:after {
+    right: -6px;
+    border-left: 0;
+}
+
+/* Parenthesis styles */
+.parenthesis[b-t6td4hukds] {
+    position: relative;
+    margin-left: 0.5em;
+    margin-right: 0.5em;
+}
+.parenthesis[b-t6td4hukds]:before, .parenthesis[b-t6td4hukds]:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    border-width: 2px;
+    border-style: solid;
+    border-radius: 50%;
+    width: 6px;
+    height: 100%;
+}
+.parenthesis[b-t6td4hukds]:before {
+    left: -6px;
+    border-right: 0;
+    border-top: 0;
+    border-bottom: 0;
+}
+.parenthesis[b-t6td4hukds]:after {
+    right: -6px;
+    border-left: 0;
+    border-top: 0;
+    border-bottom: 0;
+}
+
+span.error[b-t6td4hukds] {
+    color: red;
+}
+/* _content/InspiredCalculator.Components/HistoryRenderer.razor.rz.scp.css */
+#History[b-bjv55t52ez] {
+    list-style-position: outside;
+    list-style-type: none;
+    border-bottom: 1px solid #ddd;
+}
+
+#History .input[b-bjv55t52ez] {
+    text-align: left;
+    color: white;
+    border-color: white !important;
+    pointer-events: none;
+}
+
+@media print {
+    #History[b-bjv55t52ez] {
+        border-bottom: none !important;
+    }
+    #History .input[b-bjv55t52ez] {
+        text-align: left;
+        color: black;
+        border-color: black !important;
+    }
+    ol[b-bjv55t52ez] {
+        counter-reset: history-list-count;
+    }
+    ol > li[b-bjv55t52ez] {
+        list-style: none;
+        border-bottom: 0;
+    }
+    ol > li.expr[b-bjv55t52ez]:before {
+        content: "(" counter(history-list-count) ") ";
+        counter-increment: history-list-count;
+    }
+}
+
+#History .result[b-bjv55t52ez] {
+    text-align: right;
+    color: rgb(48, 140, 170);
+    border-color: rgb(48, 140, 170) !important;
+}
+
+#History .attachments[b-bjv55t52ez] {
+    text-align: right;
+}
+#History .attachment[b-bjv55t52ez] {
+    margin-left: auto;
+    break-inside: avoid-page;
+    display: inline-block;
+}
+/* _content/InspiredCalculator.Components/Image.razor.rz.scp.css */
+img[b-rivxschgg9] {
+    width: 512px;
+    max-width: 100%;
+    object-fit: contain;
+}
+/* _content/InspiredCalculator.Components/Modal.razor.rz.scp.css */
+.w3-modal[b-zuv2enz0tt] {
+    border: 0;
+}
+
+.w3-modal-content[b-zuv2enz0tt] {
+    background-color: rgb(30, 30, 30);
+    color: white;
+    border-radius: 8px;
+}
+
+.w3-modal-content header[b-zuv2enz0tt] {
+    background-color: rgb(40, 40, 40);
+    border-radius: 8px 8px 0 0;
+    color: white;
+    font-size: 2em;
+    padding: 8px 12px;
+}
+.w3-modal-content header #Close[b-zuv2enz0tt] {
+    border-radius: 0 8px 0 0;
+}
+
+.w3-modal-content article[b-zuv2enz0tt] {
+    /*padding: 12px;*/
+    overflow-y: scroll;
+    height: 70dvh;
+}
+
+@media print {
+    .w3-modal[b-zuv2enz0tt] { 
+        display: none !important;
+    }
+}
+/* _content/InspiredCalculator.Components/PageDropdown.razor.rz.scp.css */
+.w3-modal[b-lufha012tb] {
+    padding-top: 0;
+    border: 0;
+}
+
+.w3-modal-content[b-lufha012tb] {
+    background-color: rgb(30, 30, 30);
+    color: white;
+    border-top: 0;
+    border-left: 2px solid black;
+    border-right: 2px solid black;
+    border-bottom: 2px solid black;
+}
+
+.w3-modal-content header[b-lufha012tb] {
+    background-color: rgb(40, 40, 40);
+    color: white;
+    font-size: 2em;
+    padding: 8px 12px;
+}
+.w3-modal-content header #Close[b-lufha012tb] { }
+
+.w3-modal-content article[b-lufha012tb] {
+    padding: 12px;
+    overflow-y: scroll;
+    max-height: 90dvh;
+}
+
+@media print {
+    .w3-modal[b-lufha012tb] { 
+        display: none !important;
+    }
+}
+/* _content/InspiredCalculator.Components/Plot.razor.rz.scp.css */
+.plot[b-9sybrzqpat] {
+    width: 512px;
+    max-width: 100%;
+    overflow-y: hidden; /* Hide vertical scrollbar */
+    overflow-x: hidden; /* Hide horizontal scrollbar */
+}
+.plot [b-9sybrzqpat]::-webkit-scrollbar {
+    display: none;
+}
+/* _content/InspiredCalculator.Components/TabView.razor.rz.scp.css */
+header[b-mwpol2uvem] {
+    background-color: rgb(49, 49, 49);
+}
+
+header.fixed[b-mwpol2uvem] {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+}
+
+@media print {
+    header[b-mwpol2uvem] {
+        background-color: transparent !important;
+    }
+    header button[b-mwpol2uvem] {
+        display: none;
+    }
+    header button.active[b-mwpol2uvem] {
+        display: block !important;
+        background-color: transparent;
+        text-align: center;
+        width: 100%;
+    }
+}
+
+.tab[b-mwpol2uvem] {
+    
+}
+
+.active[b-mwpol2uvem] {
+    background-color: rgb(48, 140, 170);
+}
