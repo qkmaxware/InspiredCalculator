@@ -38,15 +38,15 @@
     <script src="js/keyboard-intercept.js"></script>
     <script src="js/utils.js"></script>
     <script src="lib/plotly/plotly-2.27.0.min.js"></script>
-    <script src="_framework/blazor.webassembly.js"></script>
+    <script src="_framework/blazor.webassembly.js" autostart="false"></script>
     <script>navigator.serviceWorker.register('service-worker.js');</script>
     <script>
-        var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-        if (!isMobile) {
-            if (confirm("Would you like to switch to the desktop layout?")) {
-                window.location.href = "Desktop";
+        Blazor.start().then(() => {
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            if (!isMobile && confirm("Would you like to switch to the desktop layout?")) {
+                window.location.href = new URL("Desktop/", document.baseURI).href;
             }
-        }
+        });
     </script>
 </body>
 
